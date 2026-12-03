@@ -1,0 +1,40 @@
+GIMP Palette
+Name: BaiYeZong Terrain
+Columns: 7
+#
+# 青石
+216 220 222	stone_0
+182 188 191	stone_1
+150 157 161	stone_2
+120 127 132	stone_3
+ 92  99 104	stone_4
+ 66  72  76	stone_5
+ 43  48  51	stone_6
+# 土路
+230 213 192	soil_0
+203 183 158	soil_1
+173 152 128	soil_2
+140 120  98	soil_3
+107  90  71	soil_4
+ 75  62  48	soil_5
+ 51  38  26	soil_6
+# 草地
+184 221 151	grass_0
+156 196 123	grass_1
+128 166  98	grass_2
+102 135  78	grass_3
+ 77 105  59	grass_4
+ 54  75  41	grass_5
+ 30  51  24	grass_6
+# 耕地
+220 187 124	farm_0
+194 161 102	farm_1
+165 133  79	farm_2
+134 105  60	farm_3
+104  79  44	farm_4
+ 74  54  29	farm_5
+ 46  32  18	farm_6
+# 水
+111 179 221	water_0
+ 71 135 184	water_1
+ 42  92 133	water_2

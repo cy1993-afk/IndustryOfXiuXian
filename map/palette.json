@@ -1,0 +1,137 @@
+{
+ "cell_px": 1,
+ "size": [
+  32,
+  18
+ ],
+ "palette": {
+  "60,130,55": {
+   "name": "grass_l0",
+   "surface": "grass",
+   "level": 0
+  },
+  "46,107,44": {
+   "name": "grass_l1",
+   "surface": "grass",
+   "level": 1
+  },
+  "31,79,34": {
+   "name": "grass_l2",
+   "surface": "grass",
+   "level": 2
+  },
+  "140,100,55": {
+   "name": "road_l0",
+   "surface": "road",
+   "level": 0
+  },
+  "110,78,42": {
+   "name": "road_l1",
+   "surface": "road",
+   "level": 1
+  },
+  "85,60,33": {
+   "name": "road_l2",
+   "surface": "road",
+   "level": 2
+  },
+  "200,165,60": {
+   "name": "farm_l0",
+   "surface": "farm",
+   "level": 0
+  },
+  "168,138,50": {
+   "name": "farm_l1",
+   "surface": "farm",
+   "level": 1
+  },
+  "138,112,40": {
+   "name": "farm_l2",
+   "surface": "farm",
+   "level": 2
+  },
+  "245,225,70": {
+   "name": "step_01",
+   "surface": "step",
+   "level": 1
+  },
+  "230,205,60": {
+   "name": "step_12",
+   "surface": "step",
+   "level": 2
+  },
+  "60,110,190": {
+   "name": "water",
+   "surface": "water",
+   "level": 0
+  },
+  "150,110,60": {
+   "name": "bridge",
+   "surface": "bridge",
+   "level": 0
+  }
+ },
+ "textures": {
+  "stone": {
+   "label": "青石",
+   "note": "冷青灰，暗部带蓝。石墙/石阶/桥/岸石共用",
+   "ramp": [
+    "#d8dcde",
+    "#b6bcbf",
+    "#969da1",
+    "#787f84",
+    "#5c6368",
+    "#42484c",
+    "#2b3033"
+   ]
+  },
+  "soil": {
+   "label": "土路",
+   "note": "暖灰棕，干土色。主路/田埂/裸土",
+   "ramp": [
+    "#e6d5c0",
+    "#cbb79e",
+    "#ad9880",
+    "#8c7862",
+    "#6b5a47",
+    "#4b3e30",
+    "#33261a"
+   ]
+  },
+  "grass": {
+   "label": "草地",
+   "note": "黄绿，不是信号绿。野草/高台草地",
+   "ramp": [
+    "#b8dd97",
+    "#9cc47b",
+    "#80a662",
+    "#66874e",
+    "#4d693b",
+    "#364b29",
+    "#1e3318"
+   ]
+  },
+  "farm": {
+   "label": "耕地",
+   "note": "饱和黄棕，比土路更黄更沉。灵田/垄沟",
+   "ramp": [
+    "#dcbb7c",
+    "#c2a166",
+    "#a5854f",
+    "#86693c",
+    "#684f2c",
+    "#4a361d",
+    "#2e2012"
+   ]
+  },
+  "water": {
+   "label": "水",
+   "note": "三档够用：高光/水面/深水",
+   "ramp": [
+    "#6fb3dd",
+    "#4787b8",
+    "#2a5c85"
+   ]
+  }
+ }
+}

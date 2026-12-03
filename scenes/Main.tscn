@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://weagrrnty2hc"]
+
+[ext_resource type="Script" uid="uid://jwl8ro1dwotn" path="res://scripts/Main.gd" id="1_main"]
+
+[node name="Main" type="Node3D" unique_id=1806268762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7795506, 0, 0)
+script = ExtResource("1_main")

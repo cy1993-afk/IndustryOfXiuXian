@@ -1,0 +1,53 @@
+{
+  "note": "石灯柱位：地形照铺田土，物件由运行时的 Props 系统实例化并生成碰撞",
+  "props": [
+    {
+      "type": "stone_lantern",
+      "cell": [
+        6,
+        3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "block": true
+    },
+    {
+      "type": "stone_lantern",
+      "cell": [
+        25,
+        3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "block": true
+    },
+    {
+      "type": "stone_lantern",
+      "cell": [
+        6,
+        11
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "block": true
+    },
+    {
+      "type": "stone_lantern",
+      "cell": [
+        25,
+        11
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "block": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Godot 4.x cache/imported files (generated, never commit)
+.godot/
+*.translation
+
+# --- 调试截图与中间产物（本项目专用） ---
+# 所有下划线开头的调试截图/对比图
+_shot*.png
+_shot*.png.import
+_crop*.png
+_crop*.png.import
+_shot_*.png
+_shot_*.png.import
+_grass_*.png
+_grass_*.png.import
+_warm_*.png
+_warm_*.png.import
+_pixel_*.png
+_pixel_*.png.import
+_terrain_*.png
+_terrain_*.png.import
+_water*.png
+_water*.png.import
+_map*.png
+_map*.png.import
+
+# 草生成中间产物目录
+map/_grass_gen/
+map/_grass_painterly/
+map/_grass_2d_vs_3d/
+map/_grass_before_after/
+
+# --- 通用 ---
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 日志
+*.log

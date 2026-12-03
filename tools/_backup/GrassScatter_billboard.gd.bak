@@ -1,0 +1,109 @@
+extends MultiMeshInstance3D
+class_name GrassScatter
+## 野草丛散布：在 surface == "grass" 的格子上撒 billboard 草丛。
+##
+## 为什么用 MultiMesh 而不是逐株建节点：594 格约 700~900 株草，
+## 一个 MultiMesh 只占 1 个 draw call，帧耗可以忽略。
+
+const TEX := "res://assets/terrain/grass_tuft.png"
+const SHADER := "res://assets/shaders/grass_tuft.gdshader"
+const DENSITY := 1.5          # 每格平均株数。2.4 时连成补丁，1.0 时是方格阵，1.5 是中间态
+const QUAD_W := 0.62          # 单丛变窄，靠数量铺满，而不是靠一丛很大
+const QUAD_H := 0.86          # 贴图已填满画布，1.0 会显得过高；40° 俯视再压掉 1/4
+
+## 总开关。地面上已经有 1024px 的 AI 生成草地贴图（自带草叶细节），
+## 再叠一层 3D 草面片的结果是「草坪上插了一排排绿色麦穗」——
+## 两种草的尺度、颜色、清晰度都不一致，只会互相打架。
+## 关掉先看纯贴图，等贴图定稿后再决定要不要补少量高草做点缀。
+const ENABLED := false
+
+var player: Node3D = null
+var _mat: ShaderMaterial
+
+func build(map: ColorMap, terrain: TerrainBuilder, p_player: Node3D = null) -> void:
+	player = p_player
+	if not ENABLED:
+		print("[Grass] 已关闭（ENABLED = false），地面只用贴图出草")
+		return
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261203
+
+	var xforms: Array[Transform3D] = []
+	var cols: Array[Color] = []
+	var picks: Array[int] = []
+	for y in map.h:
+		for x in map.w:
+			if map.surface_at(x, y) != "grass":
+				continue
+			var h := terrain.cell_height(x, y)
+			# 疏密：三个不同方向的正弦叠加，产生「成团」而不是「斜条纹」。
+			# 单个 sin(x*a+y*b) 是有方向性的，上屏就是一排排斜向的密草带。
+			# sin(x+y) 这类「斜向单频」是斜条纹的元凶；换成两个正交项的乘积，
+			# 得到的是块状团簇，没有方向性。
+			var low := 0.5 \
+				+ 0.20 * sin(float(x) * 0.41) \
+				+ 0.20 * sin(float(y) * 0.53) \
+				+ 0.16 * sin(float(x) * 0.77) * sin(float(y) * 0.31)
+			var hi := float(absi(hash(Vector2i(x, y))) % 1000) / 1000.0
+			var nz := clampf(low * 0.62 + hi * 0.38, 0.0, 1.0)
+			var target := DENSITY * (0.60 + 0.80 * nz)
+			# 田边加密：田块与草地是硬切边，靠草长过去把直线打散
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				if map.surface_at(x + d.x, y + d.y) == "farm":
+					target *= 1.35
+					break
+			var n := int(target)
+			if rng.randf() < target - float(n):
+				n += 1
+			for _i in n:
+				var t := Transform3D()
+				var sc := rng.randf_range(0.72, 1.32)
+				t = t.scaled(Vector3(sc, sc, sc))
+				t.origin = Vector3(
+					x + rng.randf_range(0.12, 0.88),
+					h,
+					y + rng.randf_range(0.12, 0.88))
+				xforms.append(t)
+				# 每株一点明暗差，打散「一片草一个色」
+				# 压暗：草比地面亮就「跳」出来，一片片的绿色补丁感就是这么来的
+				var b := rng.randf_range(0.48, 0.68)
+				cols.append(Color(b, b * rng.randf_range(0.99, 1.02), b * 0.97))
+				picks.append(rng.randi_range(0, 3))
+
+	var quad := QuadMesh.new()
+	quad.size = Vector2(QUAD_W, QUAD_H)
+	quad.center_offset = Vector3(0, QUAD_H * 0.5, 0)   # 底边贴地
+
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = quad
+	mm.instance_count = xforms.size()
+	for i in xforms.size():
+		mm.set_instance_transform(i, xforms[i])
+		mm.set_instance_color(i, cols[i])
+		mm.set_instance_custom_data(i, Color(float(picks[i]), 0.0, 0.0, 0.0))
+	multimesh = mm
+
+	_mat = ShaderMaterial.new()
+	_mat.shader = load(SHADER)
+	_mat.set_shader_parameter("tex", load(TEX))
+	material_override = _mat
+
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	print("[Grass] %d 株，覆盖 %d 格草地  quad=%.2f×%.2f  aabb=%s" % [
+		xforms.size(), _grass_cells(map), QUAD_W, QUAD_H, get_aabb()])
+
+func _grass_cells(map: ColorMap) -> int:
+	var n := 0
+	for y in map.h:
+		for x in map.w:
+			if map.surface_at(x, y) == "grass":
+				n += 1
+	return n
+
+func _process(_delta: float) -> void:
+	if _mat and player:
+		_mat.set_shader_parameter("player_pos", player.global_position)
